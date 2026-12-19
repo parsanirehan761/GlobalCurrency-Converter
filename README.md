@@ -151,3 +151,6 @@ MIT — free to use, modify, and ship.
 *GlobalMoney — Global Money. Simplified.*
 
 </div>
+
+<img width="780" height="5944" alt="image" src="https://github.com/user-attachments/assets/516bbf21-3d56-4b65-81f8-fcda55826ef8" />
+
