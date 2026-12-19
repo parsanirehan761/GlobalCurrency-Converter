@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens — Wise-inspired: soft neutral light, forest-green dark */
+/* RGB triplets so Tailwind can apply alpha.                           */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Light (default) */
+  --bg: 245 247 244; /* #F5F7F4 */
+  --bg2: 237 244 233; /* #EDF4E9 hover wash */
+  --card: 255 255 255; /* #FFFFFF */
+  --elevated: 244 246 243; /* #F4F6F3 input bg */
+  --line: 227 233 226; /* #E3E9E2 */
+  --ink: 22 58 43; /* #163A2B */
+  --mute: 102 117 109; /* #66756D */
+  --accent: 159 232 112; /* #9FE870 brand green (fills) */
+  --accent2: 22 131 74; /* #16834A deeper green (readable text/icons/links) */
+  --on-accent: 22 58 43; /* dark forest text sits on the bright green fill */
+  --shadow: 22 42 32;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark — deep forest, same brand green */
+  --bg: 16 28 24; /* #101C18 */
+  --bg2: 20 34 29;
+  --card: 25 40 32; /* #192820 */
+  --elevated: 33 53 42; /* #21352A */
+  --line: 48 68 56; /* #304438 */
+  --ink: 243 247 241; /* #F3F7F1 */
+  --mute: 163 181 168; /* #A3B5A8 */
+  --accent: 159 232 112; /* #9FE870 */
+  --accent2: 159 232 112; /* bright enough to read as text on dark */
+  --on-accent: 16 28 24;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    min-height: 100dvh;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.4);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent2));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Slim scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line)) transparent;
+  }
+}
+
+@layer components {
+  /* Solid, clean surface — no glassmorphism/blur: a plain card with a soft
+     natural shadow, the way Wise builds panels. Name kept for compatibility
+     with existing markup (.glass / .card / etc). */
+  .glass {
+    @apply border border-line bg-card;
+    box-shadow: 0 1px 2px rgb(var(--shadow) / 0.04), 0 16px 40px -20px rgb(var(--shadow) / 0.18);
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.25s ease;
+  }
+  .card {
+    @apply rounded-3xl p-5 sm:p-6 glass;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:border-accent2/40 hover:shadow-soft;
+  }
+  .surface {
+    @apply rounded-2xl border border-line bg-elevated transition-colors duration-300;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-mute;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-onaccent hover:bg-accent2 hover:text-white active:scale-[0.97];
+    box-shadow: 0 10px 24px -10px rgb(var(--accent) / 0.65);
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-card text-ink hover:border-accent2/50 hover:bg-bg2 active:scale-[0.97];
+  }
+  .btn-danger {
+    @apply btn border border-danger/35 bg-danger/5 text-danger hover:bg-danger/10 active:scale-[0.97];
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-mute
+      transition-all duration-200 hover:border-accent2/50 hover:bg-bg2 hover:text-ink active:scale-95;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-mute/70
+      transition-colors duration-200 focus:border-accent2 focus:outline-none;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-elevated;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 animate-shimmer;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--ink) / 0.06), transparent);
+  }
+}
+
+/* Emoji flag glyphs – force a colour emoji font where available */
+.flag {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+}
+
+/* Hide number-input spinners and scrollbars where they add noise */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe-area padding for the mobile bottom bar (notched phones) */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
